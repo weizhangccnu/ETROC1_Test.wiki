@@ -7,6 +7,7 @@ The ETROC1 DAQ system block diagram is shown in below figure. It has 5 main part
 * Si5538 evaluation board is mainly provide 160 MHz clock for KC705 EVB as GTX reference clock.
 * Instruments such as power supply, clock generator, and oscilloscope are used to provide proper supply voltage and clock to ETROC1 Array test board or monitor output signals of ETROC1 Array test board.
 ![Fig. 1 ETROC1 DAQ block diagram](https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/ETROC1_DAQ_Block_Diagram.png)
+
 In order to achieve good performances and correct test results, the interconnection between each part should be stable and firm.
 
 ## 2. Hareware structure
