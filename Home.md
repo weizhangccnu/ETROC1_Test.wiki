@@ -3,8 +3,17 @@
 The ETROC1 DAQ system block diagram is shown in below figure. It has 5 main parts: ETROC1 Array Test Board, FPGA evaluation board, PC, Si5338 evaluation board, and some instruments. 
 * The ETROC1 Array board is the target test board of this DAQ system. 
 * KC705 FPGA evaluation board is the bridge between the ETROC1 Array test board and PC. It configures the ETROC1 chip and receives 1.28 Gbps serial data that comes from DMRO (Diagnostic Mode Readout) via integrated GTX IP.
+* PC as host communicates with KC705 FPGA evaluation board to sent configuration command and receive data via 1000M ethernet cable. It also can configure Si5338 Evaluation board via USB cable to change output clock frequency and delay and remotely control instruments through USB cable or GPIB cable. All the configuration commands are based on python script on PC.
+* Si5538 evaluation board is mainly provide 160 MHz clock for KC705 EVB as GTX reference clock.
+* Instruments such as power supply, clock generator, and oscilloscope are used to provide proper supply voltage and clock to ETROC1 Array test board or monitor output signals of ETROC1 Array test board.
 ![Fig. 1 ETROC1 DAQ block diagram](https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/ETROC1_DAQ_Block_Diagram.png)
+In order to achieve good performances and correct test results, the interconnection between each part should be stable and firm.
+
 ## 2. Hareware structure
+
 ## 3. Firmware structure
+
 ## 4. Python script
+
+## 5. Known issues on ETROC1 Array Board
 
