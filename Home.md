@@ -20,7 +20,6 @@ In order to achieve good performances and correct test results, the interconnect
   * VDD_QInj = 1.2 V, IDD_QInj < 1.6 mA
   * VDD_PA = 1.2 V, IDD_PA < 11.2 mA 
   * VDD_3V3 = 3.3 V, IDD_3V3 < 10 mA
-
 #### **2. High Voltage Power Supply**
 
 ## 3. Firmware structure
