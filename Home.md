@@ -33,6 +33,7 @@ In order to achieve good performances and correct test results, the interconnect
   * The SDA and SCL signal are mapped to the PIN 18 and PIN 20 of connector **J46** on KC705 FPGA evaluation board. The VDD1V8 and GND are provide the power to I2C level shifter on ETROC1 Array test board.
 #### **5. GTX Interface**
   * The GTX stands for gigabit transceiver that is used to receive 1.28 Gbps serial data from ETROC1 chip. The below figure shows the GTX interface that we used on KC705 evaluation board.
+
 ![GTX_Interface_Schematic](https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/GTX_Interface_Schematic.png)
   * The SMA_MGT_REFCLK_P/N represents GTX reference clock input that should be provided a pair of 160 MHz different clock via Si5338 EVB and the SMA_MGT_RX_P/N represents the GTX receive data input that should be connected to the 1.28 Gbps serial data output pins on ETROC1 Array test board.  
 
@@ -41,9 +42,11 @@ In order to achieve good performances and correct test results, the interconnect
 ## 4. Python script
 #### **1. Python script structure**
   * All the configuration commands are based on python script on PC, it mainly includes three modules that are listed as below.
-  * The **command_interp.py** script is a class for socket communication.
+  * The **command_interpret.py** script is a class for socket communication.
   * The **ETROC1_ArrayReg.py** script is a class for ETROC1 Array chip I2C register data organization.
   * The **ETROC1_ArrayReg_Control.py** script includes all kinds of functions such as I2C write/read, DDR3 data storage, Ethernet communication, generate data file and log file.
+#### **2. command_interpret.py**
+
 ## 5. Known issues on ETROC1 Array Board
   * Until now, we found two issues on ETROC1 Array board. The two known issues are listed as below:
     1. The label between **VDD_Discri** and **VDD_Dig** was swapped by mistake on the ETROC1 Array board silkscreen layer.
