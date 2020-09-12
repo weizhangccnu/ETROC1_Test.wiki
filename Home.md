@@ -22,6 +22,7 @@ In order to achieve good performances and correct test results, the interconnect
   * VDD_3V3 = 3.3 V, IDD_3V3 < **10** mA
 #### **2. High Voltage Power Supply**
   * The LGAD Sensor need a negative high voltage that is provided by external High voltage power supply when it is work. The negative high voltage is not less than **-200 V** in actually testing process.
+  * When you power on or power off high voltage power supply, you should make sure that the high power voltage should be set to 0 to avoid damaging the LGAD sensor.
   * 
 #### **3. Clock Generator**
   * The Clock Generator is used to provide 1.28 GHz differential clock to ETROC1 Chip via 1.28 GHz clock input pins. The input 1.28 GHz clock will be divided into 320 MHz and 40 MHz clock for each pixel. The clock distribution system block diagram is shown in below figure.
@@ -48,7 +49,8 @@ In order to achieve good performances and correct test results, the interconnect
   * **command_interpret.py** is the python class that was used to communicate with FPGA via ethernet cable. Each private function of this class has already been verified.
 #### **3. ETROC1_ArrayReg.py**
   * **ETROC1_ArrayReg.py** is the python class that to set I2C register default values and to configure any 1-bit, 2-bit or more-bit of the I2C register values.
-  * For example, if you want to enable charge injection of pixel 0, you can invoke the function of `set_EN_QInj7_0(0x01)` in this class to enable the charge injection of pixel 0.
+  * For example, if you want to enable the charge injection of pixel 0, you can invoke the function of `set_EN_QInj7_0(0x01)` in this class to enable the charge injection of pixel 0. 
+  * The definition of each register have been summarized in the ETROC1 Design document and here is the link:[ETROC1 Design Document](https://fermicloud-my.sharepoint.com/:w:/g/personal/qsun_services_fnal_gov/EX3G65eLKOBAuJ5rUCkCv18Bh1C8oHU6fGGjjgIfksJLPw?rtime=6xKBQ19X2Eg)
 
 ## 5. Known issues on ETROC1 Array Board
   * Until now, we found two issues on ETROC1 Array board. The two known issues are listed as below:
