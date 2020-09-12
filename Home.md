@@ -30,8 +30,8 @@ In order to achieve good performances and correct test results, the interconnect
 #### **4. I2C Interface**
   * A I2C master was implemented into the FPGA to communicate with the ETROC1 chip's internal I2C slave. The Interface of I2C on FPGA EVB is shown in below figure.
 ![I2C Interface on FPGA EVB](https://github.com/weizhangccnu/ETROC1_Test/blob/master/ETROC1_TDC_Test/Img/I2C_Interface_Mapping.png)
-
-## 3. Firmware structure
+  * The SDA and SCL signal are mapped to the PIN 18 and PIN 20 of connector **J46** on KC705 FPGA evaluation board.
+## 3. FPGA firmware
 
 ## 4. Python script
 
