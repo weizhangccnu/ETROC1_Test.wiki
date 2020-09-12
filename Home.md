@@ -27,6 +27,9 @@ In order to achieve good performances and correct test results, the interconnect
   * The Clock Generator is used to provide 1.28 GHz differential clock to ETROC1 Chip via 1.28 GHz clock input pins. The input 1.28 GHz clock will be divided into 320 MHz and 40 MHz clock for each pixel. The clock distribution system block diagram is shown in below figure.
 ![ETROC1 Array Clock distribution block diagram](https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/ETROC1_Array_Clock_Distribution.png)
   * A phase shifter that can be used to adjust the 320 MHz and 40 MHz clock phase step by step was integrated into the ETROC1 chip.
+#### **4. I2C Interface**
+
+
 ## 3. Firmware structure
 
 ## 4. Python script
