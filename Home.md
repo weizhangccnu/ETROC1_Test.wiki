@@ -40,6 +40,8 @@ In order to achieve good performances and correct test results, the interconnect
 
 ## 4. Python script
 #### **1. Python script structure**
+  * All the configuration commands are based on python script on PC, it mainly includes three modules that are listed as below.
+  * 
 
 ## 5. Known issues on ETROC1 Array Board
   * Until now, we found two issues on ETROC1 Array board. The two known issues are listed as below:
