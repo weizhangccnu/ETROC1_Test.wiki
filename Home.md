@@ -21,7 +21,7 @@ In order to achieve good performances and correct test results, the interconnect
   * VDD_PA = 1.2 V, IDD_PA < **11.2** mA 
   * VDD_3V3 = 3.3 V, IDD_3V3 < **10** mA
 #### **2. High Voltage Power Supply**
-
+  * The LGAD Sensor need a high voltage that is provided by external High voltage power supply. 
 ## 3. Firmware structure
 
 ## 4. Python script
