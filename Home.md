@@ -28,7 +28,7 @@ In order to achieve good performances and correct test results, the interconnect
 ![ETROC1 Array Clock distribution block diagram](https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/ETROC1_Array_Clock_Distribution.png)
   * A phase shifter that can be used to adjust the 320 MHz and 40 MHz clock phase step by step was integrated into the ETROC1 chip.
 #### **4. I2C Interface**
-  * A I2C master was implemented into the FPGA to communicate with the ETROC1 chip's internal I2C slave. The Interface of I2C master is shown in below figure.
+  * A I2C master was implemented into the FPGA to communicate with the ETROC1 chip's internal I2C slave. The Interface of I2C on FPGA EVB is shown in below figure.
 ![I2C Interface on FPGA EVB](https://github.com/weizhangccnu/ETROC1_Test/blob/master/ETROC1_TDC_Test/Img/I2C_Interface_Mapping.png)
 
 ## 3. Firmware structure
