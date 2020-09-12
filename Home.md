@@ -39,6 +39,7 @@ In order to achieve good performances and correct test results, the interconnect
 ## 3. FPGA firmware
 
 ## 4. Python script
+#### **1. Python script structure**
 
 ## 5. Known issues on ETROC1 Array Board
   * Until now, we found two issues on ETROC1 Array board. The two known issues are listed as below:
