@@ -33,7 +33,6 @@ In order to achieve good performances and correct test results, the interconnect
   * The SDA and SCL signal are mapped to the PIN 18 and PIN 20 of connector **J46** on KC705 FPGA evaluation board. The VDD1V8 and GND are provide the power to I2C level shifter on ETROC1 Array test board.
 #### **5. GTX Interface**
   * The GTX stands for gigabit transceiver that is used to receive 1.28 Gbps serial data from ETROC1 chip. The below figure shows the GTX interface that we used on KC705 evaluation board.
-
 ![GTX_Interface_Schematic](https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/GTX_Interface_Schematic.png)
   * The SMA_MGT_REFCLK_P/N represents GTX reference clock input that should be provided a pair of 160 MHz different clock via Si5338 EVB and the SMA_MGT_RX_P/N represents the GTX receive data input that should be connected to the 1.28 Gbps serial data output pins on ETROC1 Array test board.  
 
