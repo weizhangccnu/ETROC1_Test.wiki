@@ -32,4 +32,6 @@ In order to achieve good performances and correct test results, the interconnect
 ## 4. Python script
 
 ## 5. Known issues on ETROC1 Array Board
-
+  * Until now, we found two issues on ETROC1 Array board. The two known issues are listed as below:
+    1. The label between **VDD_Discri** and **VDD_Dig** was swapped by mistake on the ETROC1 Array board silkscreen layer.
+    2. The label between **SCL** and **SDA** was also swapped by mistake on the ETROC1 Array board silkscreen layer. The SDA and SCL are connected to the level shifter. The SDA_DRT and SCL_DRT are directly connected to the pins of ETROC1 chip.
