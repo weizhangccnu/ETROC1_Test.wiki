@@ -10,10 +10,15 @@ The ETROC1 DAQ system block diagram is shown in below figure. It has 5 main part
 
 In order to achieve good performances and correct test results, the interconnection between each part should be stable and firm.
 
-## 2. Hareware 
+## 2. Hardware 
 ### **1. Power Supply**
   * The ETROC1 Array test need 6 group 1.2 V power supply for ETROC1 chip and 1 group 3.3 V power supply for differential-to-single-end chip and voltage reference. Each power supply detail information is listed as below.
   * VDD_Discri = 1.2 V, IDD_Discri_Max < 11.7 mA 
+  * VDD_CLK = 1.2 V, IDD_CLK_Max < 6.5 mA
+  * VDD_Dig = 1.2 V, IDD_Dig_Max < 49.6 mA (PS: actually IDD_Dig will be greater than 49.6 sometimes)
+  * VDD_IO = 1.2 V, IDD_IO_Max < 32.9 mA
+  * VDD_QInj = 1.2 V, IDD_QInj < 1.6 mA
+  * VDD_PA = 1.2 V, IDD_PA < 11.2 mA
 
 ## 3. Firmware structure
 
