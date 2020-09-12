@@ -45,8 +45,9 @@ In order to achieve good performances and correct test results, the interconnect
   * The **ETROC1_ArrayReg.py** script is a class for ETROC1 Array chip I2C register data organization.
   * The **ETROC1_ArrayReg_Control.py** script includes all kinds of functions such as I2C write/read, DDR3 data storage, Ethernet communication, generate data file and log file.
 #### **2. command_interpret.py**
-  * **command_interpret.py** is the python class that was used to communicate with FPGA via ethernet cable. Each private function of this class has been verified.
-
+  * **command_interpret.py** is the python class that was used to communicate with FPGA via ethernet cable. Each private function of this class has already been verified.
+#### **3. ETROC1_ArrayReg.py**
+  * 
 
 ## 5. Known issues on ETROC1 Array Board
   * Until now, we found two issues on ETROC1 Array board. The two known issues are listed as below:
