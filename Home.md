@@ -112,7 +112,7 @@ for j in range(len(reg_val)):
 ```
   * **Receiving 1.28 Gbps serial data and Fetching DDR3 data**
     * The 1.28 Gbps serial data will be received by GTX, stored into on board DDR3, and then fetched to PC from FPGA via ethernet. The code for receiving data is shown in below.
-    * The input parameter data_num is the user define number that defines how many data you want to fetch from DDR3. The total data fetched from DDR3 is data_num * 50000. The data (data_num * 50000) will be returned finally. 
+    * The input parameter data_num is the user define number that defines how many data you want to fetch from DDR3. The total data fetched from DDR3 is data_num * 50000 that will be returned finally. 
 
 ```python
 def test_ddr3(data_num):
@@ -143,7 +143,28 @@ def test_ddr3(data_num):
         time.sleep(0.01)
     return data_out
 ``` 
+  * **Fetched data write into dat file**
+    * The fetched data from DDR3 will be stored into a dat file according to TOA_Code[9:0], TOT_Code[8:0], Cal_Code[9:0], and hitFlag order.
+```python
+data_out = test_ddr3(Total_point)                           ## num: The total fetch data num * 50000
 
+
+with open("./%s/%s/%s.dat"%(todaystr, userdefinedir, filename),'w') as infile:
+    for i in range(len(data_out)):
+        if Test_Pattern_Mode_Output == 1:
+            infile.write("%d\n"%(data_out[i]))
+        else:
+            TDC_data = []
+            for j in range(30):
+            TDC_data += [((data_out[i] >> j) & 0x1)]
+            hitFlag = TDC_data[0]
+            TOT_Code1 = TDC_data[29] << 8 | TDC_data[28] << 7 | TDC_data[27] << 6 | TDC_data[26] << 5 | TDC_data[25] << 4 | TDC_data[24] << 3 | TDC_data[23] << 2 | TDC_data[22] << 1 | TDC_data[21]
+            TOA_Code1 = TDC_data[20] << 9 | TDC_data[19] << 8 | TDC_data[18] << 7 | TDC_data[17] << 6 | TDC_data[16] << 5 | TDC_data[15] << 4 | TDC_data[14] << 3 | TDC_data[13] << 2 | TDC_data[12] << 1 | TDC_data[11]
+            Cal_Code1 = TDC_data[10] << 9 | TDC_data[9] << 8 | TDC_data[8] << 7 | TDC_data[7] << 6 | TDC_data[6] << 5 | TDC_data[5] << 4 | TDC_data[4] << 3 | TDC_data[3] << 2 | TDC_data[2] << 1 | TDC_data[1]
+            # print(TOA_Code1, TOT_Code1, Cal_Code1, hitFlag)
+            infile.write("%3d %3d %3d %d\n"%(TOA_Code1, TOT_Code1, Cal_Code1, hitFlag))
+```
+    
 ## 5. Known issues on ETROC1 Array Board
   * Until now, we found two issues on ETROC1 Array board. The two known issues are listed as below:
     1. The label between **VDD_Discri** and **VDD_Dig** was swapped by mistake on the ETROC1 Array board silkscreen layer.
