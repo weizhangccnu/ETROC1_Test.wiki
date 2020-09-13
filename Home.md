@@ -110,6 +110,39 @@ for j in range(len(reg_val)):
     else:
         iic_read_val += [iic_read(0, slaveB_addr, 1, j-32)]         # I2C slave B read
 ```
+  * **Receiving 1.28 Gbps serial data and Fetching DDR3 data**
+    * The 1.28 Gbps serial data will be received by GTX, stored into on board DDR3, and then fetched to PC from FPGA via ethernet. The code for receiving data is shown in below.
+```python
+def test_ddr3(data_num):
+    cmd_interpret.write_config_reg(0, 0x0000)       # written disable
+
+    cmd_interpret.write_pulse_reg(0x0040)           # reset fifo32to256pypypy
+    time.sleep(0.1)
+
+    print("sent pulse!")
+
+    write_data_into_ddr3(1, 0x0000000, 0x6000000)   # set write begin address and post trigger address and wrap around
+    cmd_interpret.write_pulse_reg(0x0008)           # writing start
+    time.sleep(0.1)
+    ## writing DDR3 first, then enable fifo32to256 write enable
+    cmd_interpret.write_config_reg(0, 0x0001)       # written enable fifo32to256
+    time.sleep(0.001)
+    cmd_interpret.write_pulse_reg(0x0010)           # writing stop
+
+    time.sleep(2)
+    cmd_interpret.write_config_reg(0, 0x0000)       # write disable fifo32to256
+    time.sleep(4)
+    read_data_from_ddr3(0x6000000)                  # set read begin address
+
+    data_out = []
+    ## memoryview usage
+    for i in range(data_num):
+        data_out += cmd_interpret.read_data_fifo(50000)           # reading start
+        time.sleep(0.01)
+    return data_out
+``` 
+ * The input parameter data_num is the user define number that defines how many data you want to fetch from DDR3.
+
 ## 5. Known issues on ETROC1 Array Board
   * Until now, we found two issues on ETROC1 Array board. The two known issues are listed as below:
     1. The label between **VDD_Discri** and **VDD_Dig** was swapped by mistake on the ETROC1 Array board silkscreen layer.
