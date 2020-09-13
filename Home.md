@@ -53,6 +53,28 @@ In order to achieve good performances and correct test results, the interconnect
   * The definition of each register have been summarized in the ETROC1 Design document and here is the link:[ETROC1 Design Document](https://fermicloud-my.sharepoint.com/:w:/g/personal/qsun_services_fnal_gov/EX3G65eLKOBAuJ5rUCkCv18Bh1C8oHU6fGGjjgIfksJLPw?rtime=6xKBQ19X2Eg)
 #### **4. ETROC1_ArrayReg_Control.py**
   * The **ETROC1_ArrayReg_Control.py** is the top level python script to configure I2C register, read back 1.28 Gbps serial data, and generate data/log file. 
+  * **Generating data and log file directories, the code is listed as below**
+```python
+userdefinedir = "Jitter_Performance_P%d_QInj=1M25"%Pixel
+userdefinedir_log = "Jitter_Performance_P%d_QInj=1M25_log"%Pixel
+# userdefinedir = "Scan_PhaseAdj_Counter_QInj_1M25"
+# userdefinedir_log = "Scan_PhaseAdj_Counter_QInj_1M25log"
+##  Creat a directory named path with date of today
+today = datetime.date.today()
+todaystr = today.isoformat() + "_Array_Test_Results"
+try:
+    os.mkdir(todaystr)
+    print("Directory %s was created!"%todaystr)
+except FileExistsError:
+print("Directory %s already exists!"%todaystr)
+userdefine_dir = todaystr + "./%s"%userdefinedir
+userdefine_dir_log = todaystr + "./%s"%userdefinedir_log
+try:
+    os.mkdir(userdefine_dir)
+    os.mkdir(userdefine_dir_log)
+except FileExistsError:
+    print("User define directories already created!!!")
+```
   * **I2C write and read**
     * We should write and read I2C register of ETROC1 Array chip once in each test. The log file to record I2C register configuration data was also generated simultaneously. The I2C register write and read function explained as below.
 ```python
