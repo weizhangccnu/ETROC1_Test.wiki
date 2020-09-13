@@ -48,10 +48,10 @@ In order to achieve good performances and correct test results, the interconnect
 #### **2. command_interpret.py**
   * **command_interpret.py** is the python class that was used to communicate with FPGA via ethernet cable. Each private function of this class has already been verified.
 #### **3. ETROC1_ArrayReg.py**
-  * **ETROC1_ArrayReg.py** is the python class that to set I2C register default values and to configure any 1-bit, 2-bit or more-bit of the I2C register values.
+  * **ETROC1_ArrayReg.py** is the python class that to set I2C register default values and configure any 1-bit, 2-bit or more-bit of the I2C register values.
   * For example, if you want to enable the charge injection of pixel 0, you can invoke the function of `set_EN_QInj7_0(0x01)` in this class to enable the charge injection of pixel 0. 
   * The definition of each register have been summarized in the ETROC1 Design document and here is the link:[ETROC1 Design Document](https://fermicloud-my.sharepoint.com/:w:/g/personal/qsun_services_fnal_gov/EX3G65eLKOBAuJ5rUCkCv18Bh1C8oHU6fGGjjgIfksJLPw?rtime=6xKBQ19X2Eg)
-
+  * **ETROC1_ArrayReg_Control.py**
 ## 5. Known issues on ETROC1 Array Board
   * Until now, we found two issues on ETROC1 Array board. The two known issues are listed as below:
     1. The label between **VDD_Discri** and **VDD_Dig** was swapped by mistake on the ETROC1 Array board silkscreen layer.
