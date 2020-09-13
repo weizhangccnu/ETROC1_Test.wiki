@@ -38,7 +38,7 @@ In order to achieve good performances and correct test results, the interconnect
   * The SMA_MGT_REFCLK_P/N represents GTX reference clock input that should be provided a pair of 160 MHz different clock via Si5338 EVB and the SMA_MGT_RX_P/N represents the GTX receive data input that should be connected to the 1.28 Gbps serial data output pins on ETROC1 Array test board.  
 
 ## 3. FPGA firmware
-
+  * The firmware of FPGA have already been fused into external flash memory that will be automatically configuration FPGA when power up.
 ## 4. Python script
 #### **1. Python script structure**
   * All the configuration commands are based on python script on PC, it mainly includes three modules that are listed as below.
