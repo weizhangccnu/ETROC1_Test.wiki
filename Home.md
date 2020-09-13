@@ -51,7 +51,45 @@ In order to achieve good performances and correct test results, the interconnect
   * **ETROC1_ArrayReg.py** is the python class that to set I2C register default values and configure any 1-bit, 2-bit or more-bit of the I2C register values.
   * For example, if you want to enable the charge injection of pixel 0, you can invoke the function of `set_EN_QInj7_0(0x01)` in this class to enable the charge injection of pixel 0. 
   * The definition of each register have been summarized in the ETROC1 Design document and here is the link:[ETROC1 Design Document](https://fermicloud-my.sharepoint.com/:w:/g/personal/qsun_services_fnal_gov/EX3G65eLKOBAuJ5rUCkCv18Bh1C8oHU6fGGjjgIfksJLPw?rtime=6xKBQ19X2Eg)
-  * **ETROC1_ArrayReg_Control.py**
+#### **4. ETROC1_ArrayReg_Control.py**
+  * The **ETROC1_ArrayReg_Control.py** is the top level python script to configure I2C register, read back 1.28 Gbps serial data, and generate data/log file. 
+  * **I2C write and read**
+    * We should write and read I2C register of ETROC1 Array chip once in each test. The log file to record I2C register configuration data was also generated simultaneously. The I2C register write and read function explained as below.
+```python
+## I2C write slave device
+# @param mode[1:0] : '0'is 1 bytes read or wirte, '1' is 2 bytes read or write, '2' is 3 bytes read or write
+# @param slave[7:0] : slave device address
+# @param wr: 1-bit '0' is write, '1' is read
+# @param reg_addr[7:0] : register address
+# @param data[7:0] : 8-bit write data
+def iic_write(mode, slave_addr, wr, reg_addr, data)
+```
+```python
+## I2C read slave device
+# @param mode[1:0] : '0'is 1 bytes read or wirte, '1' is 2 bytes read or write, '2' is 3 bytes read or write
+# @param slave[6:0]: slave device address
+# @param wr: 1-bit '0' is write, '1' is read
+# @param reg_addr[7:0] : register address
+def iic_read(mode, slave_addr, wr, reg_addr)
+```
+
+```python
+# write I2C slave A and B, ETROC1 Array chip includes two I2C slaves called slave A and salve B.
+for i in range(len(reg_val)):
+    time.sleep(0.01)
+    if i < 32:                                                      # I2C slave A write
+        iic_write(1, slaveA_addr, 0, i, reg_val[i])
+    else:                                                           # I2C slave B write
+        iic_write(1, slaveB_addr, 0, i-32, reg_val[I])
+```
+```python
+for j in range(len(reg_val)):
+    time.sleep(0.01)
+    if j < 32:
+        iic_read_val += [iic_read(0, slaveA_addr, 1, j)]            # I2C slave A read
+    else:
+        iic_read_val += [iic_read(0, slaveB_addr, 1, j-32)]         # I2C slave B read
+```
 ## 5. Known issues on ETROC1 Array Board
   * Until now, we found two issues on ETROC1 Array board. The two known issues are listed as below:
     1. The label between **VDD_Discri** and **VDD_Dig** was swapped by mistake on the ETROC1 Array board silkscreen layer.
