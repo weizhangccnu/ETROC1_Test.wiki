@@ -147,8 +147,6 @@ def test_ddr3(data_num):
     * The fetched data from DDR3 will be stored into a dat file according to TOA_Code[9:0], TOT_Code[8:0], Cal_Code[9:0], and hitFlag order.
 ```python
 data_out = test_ddr3(Total_point)                           ## num: The total fetch data num * 50000
-
-
 with open("./%s/%s/%s.dat"%(todaystr, userdefinedir, filename),'w') as infile:
     for i in range(len(data_out)):
         if Test_Pattern_Mode_Output == 1:
