@@ -112,6 +112,8 @@ for j in range(len(reg_val)):
 ```
   * **Receiving 1.28 Gbps serial data and Fetching DDR3 data**
     * The 1.28 Gbps serial data will be received by GTX, stored into on board DDR3, and then fetched to PC from FPGA via ethernet. The code for receiving data is shown in below.
+    * The input parameter data_num is the user define number that defines how many data you want to fetch from DDR3. The total data fetched from DDR3 is data_num * 50000. The data (data_num * 50000) will be returned finally. 
+
 ```python
 def test_ddr3(data_num):
     cmd_interpret.write_config_reg(0, 0x0000)       # written disable
@@ -141,7 +143,6 @@ def test_ddr3(data_num):
         time.sleep(0.01)
     return data_out
 ``` 
- * The input parameter data_num is the user define number that defines how many data you want to fetch from DDR3.
 
 ## 5. Known issues on ETROC1 Array Board
   * Until now, we found two issues on ETROC1 Array board. The two known issues are listed as below:
