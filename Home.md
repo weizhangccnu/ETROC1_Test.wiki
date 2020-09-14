@@ -6,7 +6,8 @@ The ETROC1 DAQ system block diagram is shown in below figure. It has 5 main part
 * PC as host communicates with KC705 FPGA evaluation board to sent configuration command and receive data via 1000M ethernet cable. It also can configure Si5338 Evaluation board via USB cable to change output clock frequency and delay and remotely control instruments through USB cable or GPIB cable. All the configuration commands are based on python script on PC.
 * Si5538 evaluation board mainly provides 160 MHz clock for KC705 EVB as GTX reference clock.
 * Instruments such as power supply, clock generator, and oscilloscope are used to provide proper supply voltage and clock to ETROC1 Array test board or monitor output signals of ETROC1 Array test board.
-![Fig. 1 ETROC1 DAQ block diagram](https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/ETROC1_DAQ_Block_Diagram.png)
+
+[<img src="https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/ETROC1_DAQ_Block_Diagram.png" width="800"/>](https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/ETROC1_DAQ_Block_Diagram.png)
 
 In order to achieve good performances and correct test results, the interconnection between each part should be stable and firm.
 
@@ -35,6 +36,7 @@ In order to achieve good performances and correct test results, the interconnect
   * The SDA and SCL signal are mapped to the PIN 18 and PIN 20 of connector **J46** on KC705 FPGA evaluation board. The VDD1V8 and GND are provide the power to I2C level shifter on ETROC1 Array test board.
 #### **5. GTX Interface**
   * The GTX stands for gigabit transceiver that is used to receive 1.28 Gbps serial data from ETROC1 chip. The below figure shows the GTX interface that we used on KC705 evaluation board.
+
 ![GTX_Interface_Schematic](https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/GTX_Interface_Schematic.png)
   * The SMA_MGT_REFCLK_P/N represents GTX reference clock input that should be provided a pair of 160 MHz different clock via Si5338 EVB and the SMA_MGT_RX_P/N represents the GTX receive data input that should be connected to the 1.28 Gbps serial data output pins on ETROC1 Array test board.  
 
@@ -46,7 +48,8 @@ In order to achieve good performances and correct test results, the interconnect
   * The **command_interpret.py** script is a class for socket communication.
   * The **ETROC1_ArrayReg.py** script is a class for ETROC1 Array chip I2C register data organization.
   * The **ETROC1_ArrayReg_Control.py** script includes all kinds of functions such as I2C write/read, DDR3 data storage, Ethernet communication, generate data file and log file.
-![ETROC1_DAQ_Software_Structure](https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/ETROC1_DAQ_Software_Structure.png)
+
+[<img src="https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/ETROC1_DAQ_Software_Structure.png" width="500"/>](https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/ETROC1_DAQ_Software_Structure.png)
 #### **2. command_interpret.py**
   * **command_interpret.py** is the python class that was used to communicate with FPGA via ethernet cable. Each private function of this class has already been verified.
 #### **3. ETROC1_ArrayReg.py**
@@ -57,8 +60,8 @@ In order to achieve good performances and correct test results, the interconnect
   * The **ETROC1_ArrayReg_Control.py** is the top level python script to configure I2C register, read back 1.28 Gbps serial data, and generate data/log file. 
   * Generating data and log file directories, the code is listed as below
 ```python
-userdefinedir = "Jitter_Performance_P%d_QInj=1M25"%Pixel
-userdefinedir_log = "Jitter_Performance_P%d_QInj=1M25_log"%Pixel
+userdefinedir = "Jitter_Performance_P%d_QInj=1M25"                    # user defined data storing directory
+userdefinedir_log = "Jitter_Performance_P%d_QInj=1M25_log"            # user defined log storing directory
 ##  Creat a directory named path with date of today
 today = datetime.date.today()
 todaystr = today.isoformat() + "_Array_Test_Results"
