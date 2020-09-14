@@ -42,6 +42,7 @@ In order to achieve good performances and correct test results, the interconnect
 
 ## 3. FPGA firmware
   * The firmware for FPGA has already been synthesized and implemented on Vivado 2018.2 IDE. You can configure the FPGA with .bit file or .mcs file according to your habit. I recommand that you can use .mcs to configure your FPGA when power up each time.
+  * Here is link of FPGA configuration file (.mcs or .bit): [FPGA Configuration files](https://github.com/weizhangccnu/ETROC1_Test/tree/master/ETROC1_TDC_Test/ETROC1_TDC_Test_Firmware/kc705_ETROC1_TDC_Test_20191030/kc705_mig.runs/impl_1)
 ## 4. Python script
 #### **1. Python script structure**
   * All the configuration commands are based on python script on PC, it mainly includes three modules that are listed as below.
@@ -49,7 +50,7 @@ In order to achieve good performances and correct test results, the interconnect
   * The **ETROC1_ArrayReg.py** script is a class for ETROC1 Array chip I2C register data organization.
   * The **ETROC1_ArrayReg_Control.py** script includes all kinds of functions such as I2C write/read, DDR3 data storage, Ethernet communication, generate data file and log file.
 
-[<img src="https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/ETROC1_DAQ_Software_Structure.png" width="500"/>](https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/ETROC1_DAQ_Software_Structure.png)
+[<img src="https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/ETROC1_DAQ_Software_Structure.png" width="400"/>](https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/ETROC1_DAQ_Software_Structure.png)
 #### **2. command_interpret.py**
   * **command_interpret.py** is the python class that was used to communicate with FPGA via ethernet cable. Each private function of this class has already been verified.
 #### **3. ETROC1_ArrayReg.py**
