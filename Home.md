@@ -213,6 +213,14 @@ print(DAC_Value)
 DAC_Config(DAC_Value)
 
 
+# charge injection setting
+ETROC1_ArrayReg1.set_QSel(QSel)
+
+# Enable Charge Injection according to Pixel_Num
+QInj_Enable = [[0x01, 0x00], [0x02, 0x00], [0x04, 0x00], [0x08, 0x00], [0x10, 0x00], [0x20, 0x00], [0x40, 0x00], [0x80, 0x00],\
+               [0x00, 0x01], [0x00, 0x02], [0x00, 0x04], [0x00, 0x08], [0x00, 0x10], [0x00, 0x20], [0x00, 0x40], [0x00, 0x80]]
+ETROC1_ArrayReg1.set_EN_QInj7_0(QInj_Enable[Pixel_Num][0])       # Enable QInj7~0
+ETROC1_ArrayReg1.set_EN_QInj15_8(QInj_Enable[Pixel_Num][1])      # Enable QInj15~8
 ```
 ## 5. Known issues on ETROC1 Array Board
   * Until now, we found two issues on ETROC1 Array board. The two known issues are listed as below:
