@@ -4,7 +4,7 @@ The ETROC1 DAQ system block diagram is shown in below figure. It has 5 main part
 * The ETROC1 Array board is the target test board of this DAQ system. 
 * KC705 FPGA evaluation board is the bridge between the ETROC1 Array test board and PC. It configures the ETROC1 chip and receives 1.28 Gbps serial data that comes from DMRO (Diagnostic Mode Readout) via integrated GTX IP.
 * PC as host communicates with KC705 FPGA evaluation board to sent configuration command and receive data via 1000M ethernet cable. It also can configure Si5338 Evaluation board via USB cable to change output clock frequency and delay and remotely control instruments through USB cable or GPIB cable. All the configuration commands are based on python script on PC.
-* Si5538 evaluation board is mainly provide 160 MHz clock for KC705 EVB as GTX reference clock.
+* Si5538 evaluation board mainly provides 160 MHz clock for KC705 EVB as GTX reference clock.
 * Instruments such as power supply, clock generator, and oscilloscope are used to provide proper supply voltage and clock to ETROC1 Array test board or monitor output signals of ETROC1 Array test board.
 ![Fig. 1 ETROC1 DAQ block diagram](https://github.com/weizhangccnu/ETROC1_Test/blob/master/Img/ETROC1_DAQ_Block_Diagram.png)
 
@@ -38,7 +38,7 @@ In order to achieve good performances and correct test results, the interconnect
   * The SMA_MGT_REFCLK_P/N represents GTX reference clock input that should be provided a pair of 160 MHz different clock via Si5338 EVB and the SMA_MGT_RX_P/N represents the GTX receive data input that should be connected to the 1.28 Gbps serial data output pins on ETROC1 Array test board.  
 
 ## 3. FPGA firmware
-  * The firmware for FPGA has already been fused on Vivado 2018.2 IDE. You can configure the FPGA with .bit file or .mcs file according to your habit. I recommand that you can use .mcs to configure your FPGA when power up each time.
+  * The firmware for FPGA has already been synthesized and implemented on Vivado 2018.2 IDE. You can configure the FPGA with .bit file or .mcs file according to your habit. I recommand that you can use .mcs to configure your FPGA when power up each time.
 ## 4. Python script
 #### **1. Python script structure**
   * All the configuration commands are based on python script on PC, it mainly includes three modules that are listed as below.
