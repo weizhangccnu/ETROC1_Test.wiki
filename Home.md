@@ -223,6 +223,6 @@ ETROC1_ArrayReg1.set_EN_QInj7_0(QInj_Enable[Pixel_Num][0])       # Enable QInj7~
 ETROC1_ArrayReg1.set_EN_QInj15_8(QInj_Enable[Pixel_Num][1])      # Enable QInj15~8
 ```
 ## 5. Known issues on ETROC1 Array Board
-  * Until now, we found two issues on ETROC1 Array board. The two known issues are listed as below:
+  * Until now, we found two issues that are listed as below on ETROC1 Array board:
     1. The label between **VDD_Discri** and **VDD_Dig** was swapped by mistake on the ETROC1 Array board silkscreen layer.
     2. The label between **SCL** and **SDA** was also swapped by mistake on the ETROC1 Array board silkscreen layer. The SDA and SCL are connected to the level shifter. The SDA_DRT and SCL_DRT are directly connected to the pins of ETROC1 chip.
